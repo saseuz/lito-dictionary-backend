@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers\Settings;
 
+use App\Actions\User\ManageAccount;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Settings\PasswordUpdateRequest;
 use App\Http\Requests\Settings\TwoFactorAuthenticationRequest;
 use App\Models\User;
+use App\Support\UserSession;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Validation\Rules\Password;
 use Inertia\Inertia;
@@ -59,9 +61,10 @@ class SecurityController extends Controller
      */
     public function update(PasswordUpdateRequest $request): RedirectResponse
     {
-        $request->user()->update([
-            'password' => $request->password,
-        ]);
+        $user = $request->user('web');
+        abort_unless($user instanceof User, 403);
+        app(ManageAccount::class)->password($user, $request->string('password')->toString());
+        UserSession::logout($request);
 
         Inertia::flash('toast', ['type' => 'success', 'message' => __('Password updated.')]);
 

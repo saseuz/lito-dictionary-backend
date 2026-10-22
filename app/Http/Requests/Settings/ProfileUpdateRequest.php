@@ -3,11 +3,11 @@
 namespace App\Http\Requests\Settings;
 
 use App\Concerns\ProfileValidationRules;
+use App\Http\Requests\User\StrictRequest;
 use App\Models\User;
 use Illuminate\Contracts\Validation\ValidationRule;
-use Illuminate\Foundation\Http\FormRequest;
 
-class ProfileUpdateRequest extends FormRequest
+class ProfileUpdateRequest extends StrictRequest
 {
     use ProfileValidationRules;
 

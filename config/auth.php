@@ -39,6 +39,7 @@ return [
     */
 
     'guards' => [
+        'sanctum' => ['driver' => 'sanctum', 'provider' => 'users'],
         'web' => [
             'driver' => 'session',
             'provider' => 'users',

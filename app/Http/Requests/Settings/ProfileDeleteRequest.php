@@ -3,10 +3,10 @@
 namespace App\Http\Requests\Settings;
 
 use App\Concerns\PasswordValidationRules;
+use App\Http\Requests\User\StrictRequest;
 use Illuminate\Contracts\Validation\ValidationRule;
-use Illuminate\Foundation\Http\FormRequest;
 
-class ProfileDeleteRequest extends FormRequest
+class ProfileDeleteRequest extends StrictRequest
 {
     use PasswordValidationRules;
 
